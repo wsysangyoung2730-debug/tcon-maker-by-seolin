@@ -3,7 +3,6 @@ import SwiftUI
 struct EditorView: View {
   @EnvironmentObject private var store: PhotoStore
   @Environment(\.dismiss) private var dismiss
-  @Environment(\.horizontalSizeClass) private var sizeClass
   @Environment(\.dynamicTypeSize) private var typeSize
   let initialID: Int
   let folderID: UUID?
@@ -24,11 +23,11 @@ struct EditorView: View {
   var body: some View {
     GeometryReader { geometry in
       let wide = WorkspaceLayout.usesColumns(
-        width: geometry.size.width, sizeClass: sizeClass, typeSize: typeSize)
+        width: geometry.size.width, typeSize: typeSize)
       Group {
         if let photo, photo.status == "done" {
           if wide {
-            HStack(alignment: .top, spacing: 24) {
+            HStack(alignment: .top, spacing: 20) {
               ScrollView {
                 VStack(spacing: 0) {
                   canvas(photo, height: max(260, geometry.size.height - 110))
@@ -38,14 +37,14 @@ struct EditorView: View {
               }.frame(maxWidth: .infinity)
               ScrollView {
                 editingPanel(photo).padding(.top, 8)
-              }.frame(width: 340)
+              }.frame(width: min(340, geometry.size.width * 0.40))
                 .background(Color.panel, in: RoundedRectangle(cornerRadius: 22))
-            }.padding(24).frame(maxWidth: WorkspaceLayout.maximumWidth)
+            }.padding(20).frame(maxWidth: WorkspaceLayout.maximumWidth)
               .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
           } else {
             ScrollView {
               VStack(spacing: 0) {
-                canvas(photo, height: min(560, max(260, geometry.size.height * 0.47)))
+                canvas(photo, height: min(560, max(180, geometry.size.height * 0.44)))
                 thumbnails.padding(.vertical, 12)
                 editingPanel(photo)
               }.frame(maxWidth: 720).frame(maxWidth: .infinity)

@@ -6,6 +6,7 @@ struct ImportActions: View {
   @EnvironmentObject private var store: PhotoStore
   @State private var camera = false
   @State private var files = false
+  var horizontal = false
   var compact = false
   var folderID: UUID? = nil
   var body: some View {
@@ -19,7 +20,8 @@ struct ImportActions: View {
           Image(systemName: "plus").font(.title3).frame(width: 44, height: 44)
         }.accessibilityLabel("사진 추가").accessibilityIdentifier("addFolderPhoto")
       } else {
-        VStack(spacing: 12) {
+        let layout = horizontal ? AnyLayout(HStackLayout(spacing: 12)) : AnyLayout(VStackLayout(spacing: 12))
+        layout {
           LibraryPhotoPicker(folderID: folderID) {
             Label("사진 선택하기", systemImage: "photo").font(.headline).frame(maxWidth: .infinity)
               .padding(.vertical, 18).foregroundStyle(.white).background(

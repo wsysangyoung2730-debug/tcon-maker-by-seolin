@@ -8,7 +8,6 @@ private struct ExportPresentation: Identifiable {
 struct ExportView: View {
   @EnvironmentObject private var store: PhotoStore
   let ids: [Int]
-  @Environment(\.horizontalSizeClass) private var sizeClass
   @Environment(\.dynamicTypeSize) private var typeSize
   @State private var destination = "photos"
   @State private var presentation: ExportPresentation?
@@ -18,7 +17,7 @@ struct ExportView: View {
   var body: some View {
     GeometryReader { geometry in
       let wide = WorkspaceLayout.usesColumns(
-        width: geometry.size.width, sizeClass: sizeClass, typeSize: typeSize)
+        width: geometry.size.width, typeSize: typeSize)
       ScrollView {
         let layout =
           wide

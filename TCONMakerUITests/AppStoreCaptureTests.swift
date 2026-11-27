@@ -26,14 +26,17 @@ final class AppStoreCaptureTests: XCTestCase {
     #endif
     app.buttons["photo-1"].tap()
     XCTAssertTrue(app.images["editorCanvas"].waitForExistence(timeout: 20))
-    if UIDevice.current.userInterfaceIdiom == .pad && app.windows.firstMatch.frame.width >= 820 {
-      verifyWideEditor(app)
-      XCUIDevice.shared.orientation = .landscapeLeft
-      verifyWideEditor(app)
-      capture(app, "09-editor-landscape")
-      XCUIDevice.shared.orientation = .portrait
-      verifyWideEditor(app)
-    }
+    // Verify both window shapes, including a phone whose inner display is wide.
+    verifyAdaptiveEditor(app)
+    app.buttons["tool-밝기"].tap()
+    XCUIDevice.shared.orientation = .landscapeLeft
+    verifyAdaptiveEditor(app)
+    XCTAssertTrue(app.staticTexts["1 / 2"].exists)
+    XCTAssertTrue(app.sliders.firstMatch.exists, "Active adjustment survives resizing")
+    capture(app, "09-editor-landscape")
+    XCUIDevice.shared.orientation = .portrait
+    app.buttons["tool-구도"].tap()
+    verifyAdaptiveEditor(app)
     capture(app, "03-editor")
     app.buttons["tool-배경"].tap()
     capture(app, "04-background")
@@ -68,7 +71,7 @@ final class AppStoreCaptureTests: XCTestCase {
     capture(app, "02-folders")
     selectHome(app)
     XCTAssertTrue(app.buttons["openSettings"].waitForExistence(timeout: 10))
-    if UIDevice.current.userInterfaceIdiom == .pad && app.windows.firstMatch.frame.width >= 820 {
+    if app.windows.firstMatch.frame.width >= 820 {
       verifyWideHome(app)
       XCUIDevice.shared.orientation = .landscapeLeft
       verifyWideHome(app)
@@ -86,15 +89,17 @@ final class AppStoreCaptureTests: XCTestCase {
     app.buttons["취소"].tap()
   }
 
-  private func verifyWideEditor(_ app: XCUIApplication) {
+  private func verifyAdaptiveEditor(_ app: XCUIApplication) {
     let canvas = app.images["editorCanvas"]
     let tool = app.buttons["tool-맞춤"]
-    expectation(
-      for: NSPredicate { _, _ in
-        canvas.exists && tool.isHittable && canvas.frame.maxX <= tool.frame.minX
-      }, evaluatedWith: app)
+    XCTAssertTrue(canvas.waitForExistence(timeout: 10))
+    XCTAssertTrue(tool.waitForExistence(timeout: 10))
+    XCTAssertGreaterThan(canvas.frame.width, 100)
+    // Controls must sit beside or below the preview without overlapping it.
+    expectation(for: NSPredicate { _, _ in
+      canvas.frame.maxX <= tool.frame.minX || canvas.frame.maxY <= tool.frame.minY
+    }, evaluatedWith: app)
     waitForExpectations(timeout: 10)
-    XCTAssertGreaterThan(canvas.frame.width, 400)
   }
   private func verifyWideHome(_ app: XCUIApplication) {
     let example = app.buttons["homeExamplePhoto"]
