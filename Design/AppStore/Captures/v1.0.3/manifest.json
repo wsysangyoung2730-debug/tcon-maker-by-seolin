@@ -1,0 +1,50 @@
+[
+  {
+    "file": "ko-KR/Duo-Inner/02-folders.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "width": 2006,
+    "height": 2852,
+    "sha256": "b12b39240fcb315572be1cfbafd9e36b76ea0c4b6e148b2b5d2c87452bd87e17"
+  },
+  {
+    "file": "ko-KR/Duo-Inner/03-editor.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "width": 2006,
+    "height": 2852,
+    "sha256": "e17d519270cbddeb27cf8a51af6fb00db2537382ad494f3315c4b5d3ec769945"
+  },
+  {
+    "file": "ko-KR/Duo-Inner/06-export.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "width": 2006,
+    "height": 2852,
+    "sha256": "c762bb675ff419e7d99f84e8dc14c22aa6eb641215fa76f5bd2f6ae3d69ad90c"
+  },
+  {
+    "file": "ko-KR/Duo-Outer/01-home.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "width": 1398,
+    "height": 2034,
+    "sha256": "f5b08ce814be6375142ad400131a080e120d4a17e4417ad64f657a67fc58601e"
+  },
+  {
+    "file": "ko-KR/Duo-Outer/05-selection.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "width": 1398,
+    "height": 2034,
+    "sha256": "693190c38cc97ab7a0a487467f9e7b46673d8eea887a7f504acce9166b987eaa"
+  },
+  {
+    "file": "ko-KR/Duo-Outer/07-settings.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "width": 1398,
+    "height": 2034,
+    "sha256": "e216d2d0dda5be92c85cd0c9a7bb57ab1fe947375519ecb1c14eadb20e8cfad9"
+  }
+]

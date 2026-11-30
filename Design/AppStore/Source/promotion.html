@@ -41,6 +41,21 @@ h1{position:absolute;top:124px;left:72px;margin:0;font-size:82px;line-height:1.1
 .ipad.cover h1{top:12%;font-size:100px}.ipad .hero-icon{width:410px;height:410px;border-radius:90px}
 .ipad .hero-name{top:calc(50% + 260px)}.ipad .hero-detail{top:calc(50% + 350px)}
 .ipad .cover-signature{bottom:105px;width:270px;height:244px}
+
+.duo h1{top:75px;left:64px;font-size:74px;line-height:1.12}
+.duo .description{top:270px;left:68px;font-size:30px;line-height:1.45}
+.duo .frame{padding:10px;border-radius:28px 82px 82px 28px}
+.duo .screen{border-radius:18px 72px 72px 18px}
+.duo .screen:before{display:none}
+.duo.outer .screen:before{display:block;top:4.1%;left:auto;right:6.1%;width:8%;height:auto;aspect-ratio:1;transform:none}
+.duo.inner .frame{border-radius:52px}
+.duo.inner .screen{border-radius:42px}
+.duo .side-key{top:27%;height:8%}.duo .side-key.left{display:none}
+.duo.cover h1{left:55px;top:10%;font-size:76px}
+.duo.cover .hero-icon{width:310px;height:310px;border-radius:70px}
+.duo.cover .hero-name{top:calc(50% + 200px);font-size:54px}
+.duo.cover .hero-detail{top:calc(50% + 280px);font-size:28px}
+.duo.cover .cover-signature{bottom:68px;width:177px;height:160px}
 </style>
 <main class="artboard" id="artboard">
  <div class="wash"></div><div class="crop-mark"></div>
@@ -60,13 +75,15 @@ const slides = [
 const devices={
  'iPhone-Medium-1179x2556':{width:1179,height:2556},
  'iPhone-Large-1320x2868':{width:1320,height:2868},
- 'iPad-13-2064x2752':{width:2064,height:2752,ipad:true}
+ 'iPad-13-2064x2752':{width:2064,height:2752,ipad:true},
+ 'iPhone-Duo':{width:2007,height:2853,duo:true}
 };
 const params = new URLSearchParams(location.search),key=params.get('device')||'iPhone-Large-1320x2868';
 const device=devices[key],slide=slides[Number(params.get('slide')||0)];
 if(!device||!slide)throw new Error('Unknown artboard');
 const baseWidth=device.ipad?1536:1080,baseHeight=device.height/device.width*baseWidth;
 const board=document.querySelector('.artboard');board.classList.toggle('dark',!!slide.dark);board.classList.toggle('ipad',!!device.ipad);
+board.classList.toggle('duo',!!device.duo);
 Object.assign(board.style,{width:baseWidth+'px',height:baseHeight+'px',transform:`scale(${device.width/baseWidth})`});
 document.body.style.width=device.width+'px';document.body.style.height=device.height+'px';
 if(slide.cover){
@@ -77,23 +94,40 @@ if(slide.cover){
  window.renderSpec={device:key,width:device.width,height:device.height,slide,source:null,crop:null,baseWidth,baseHeight,slideCount:slides.length};
 }else{
 document.querySelector('h1').textContent=slide.title;document.querySelector('.description').textContent=slide.description;
-const sourceDevice=device.ipad?'iPad-13-2064x2752':'iPhone-Large-1320x2868';
+const inner=device.duo && ['03-editor.png','02-folders.png','06-export.png'].includes(slide.source);
+if(device.duo)board.classList.add(inner?'inner':'outer');
+const version=device.duo?'1.0.3':'1.0.2';
+const sourceDevice=device.duo?(inner?'Duo-Inner':'Duo-Outer'):device.ipad?'iPad-13-2064x2752':'iPhone-Large-1320x2868';
 // Fill iPhone displays with the full native capture at its original aspect ratio.
 // Hide only status indicators using the sampled background of that screen.
-const sourceWidth=device.ipad?2064:1320;
-const crop=device.ipad?{x:0,y:58,width:2064,height:2666}:{x:0,y:0,width:1320,height:2868};
-const screenWidth=device.ipad?1060:800,scale=screenWidth/crop.width,screenHeight=crop.height*scale;
-const padding=device.ipad?24:12,frameWidth=screenWidth+padding*2;
+const sourceWidth=device.duo?(inner?2852:1398):device.ipad?2064:1320;
+const crop=device.duo?{x:0,y:0,width:sourceWidth,height:inner?2006:2034}:device.ipad?{x:0,y:58,width:2064,height:2666}:{x:0,y:0,width:1320,height:2868};
+const screenWidth=device.duo?(inner?974:674):device.ipad?1060:800,scale=screenWidth/crop.width,screenHeight=crop.height*scale;
+const padding=device.duo?10:device.ipad?24:12,frameWidth=screenWidth+padding*2;
 const frame=document.querySelector('.frame'),screen=document.querySelector('.screen'),capture=document.querySelector('#capture');
-Object.assign(frame.style,{left:(baseWidth-frameWidth)/2+'px',top:490+'px'});
+Object.assign(frame.style,{left:(baseWidth-frameWidth)/2+'px',top:(device.duo?(inner?546:414):490)+'px'});
 Object.assign(screen.style,{width:screenWidth+'px',height:screenHeight+'px'});
 const statusCover=document.querySelector('.status-cover');
 const statusBackground=slide.source==='07-settings.png'?'#cccccc':(slide.source==='01-home.png'?'#ffffff':'#f2f2f7');
-const statusMask=device.ipad?null:{x:0,y:0,width:1320,height:180,background:statusBackground};
+// Cover just the native side-rail indicators, leaving the toolbar and app content visible.
+const duoMask=inner?{x:sourceWidth-223,y:57,width:172,height:266}:{x:sourceWidth-221,y:220,width:168,height:252};
+const statusMask=device.duo?duoMask:device.ipad?null:{x:0,y:0,width:1320,height:180,background:statusBackground};
 if(statusMask){Object.assign(statusCover.style,{height:(statusMask.height*scale)+'px',background:statusBackground});}
 else{statusCover.remove();}
-capture.src=`../Captures/v1.0.2/ko-KR/${sourceDevice}/${slide.source}`;
+const source=`Captures/v${version}/ko-KR/${sourceDevice}/${slide.source}`;
+capture.src='../'+source;
+if(device.duo){
+ Object.assign(statusCover.style,{left:duoMask.x*scale+'px',right:'auto',top:duoMask.y*scale+'px',width:duoMask.width*scale+'px',height:duoMask.height*scale+'px'});
+ // Repeat an adjacent clean column so even translucent sheet backgrounds match each row.
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox',`${duoMask.x-2} ${duoMask.y} 1 ${duoMask.height}`);
+ svg.setAttribute('preserveAspectRatio','none');
+ svg.setAttribute('width','100%');svg.setAttribute('height','100%');
+ const strip=document.createElementNS(svg.namespaceURI,'image');
+ strip.setAttribute('href',capture.src);strip.setAttribute('width',sourceWidth);strip.setAttribute('height',crop.height);
+ svg.append(strip);statusCover.append(svg);
+}
 Object.assign(capture.style,{left:-crop.x*scale+'px',top:-crop.y*scale+'px',width:sourceWidth*scale+'px'});
-window.renderSpec={device:key,width:device.width,height:device.height,slide,source:`Captures/v1.0.2/ko-KR/${sourceDevice}/${slide.source}`,crop,statusMask,baseWidth,baseHeight,slideCount:slides.length};
+window.renderSpec={device:key,width:device.width,height:device.height,slide,source,crop,statusMask,baseWidth,baseHeight,slideCount:slides.length};
 }
 </script></html>
