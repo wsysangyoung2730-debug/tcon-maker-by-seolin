@@ -517,5 +517,184 @@
       "height": 2666
     },
     "statusMask": null
+  },
+  {
+    "file": "ko-KR/iPhone-Duo/01-cover.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "presentationRevision": "2026-11-duo",
+    "brandSourceSHA256": "00a515b878db8ad3e155faee491a9ccc2dce63529e354582c20ca6632ae292cf",
+    "width": 2007,
+    "height": 2853,
+    "alpha": false,
+    "sha256": "8134916389591e003602bc027e90dbfb8300791ff7dc2f5f5c5c15271d8f2c9a",
+    "title": "사진 준비는 가볍게,\n심사에 더 집중하세요",
+    "description": "사진 선택부터 규격 맞춤, 저장까지",
+    "source": null,
+    "sourceSHA256": null,
+    "sourceCrop": null,
+    "statusMask": null
+  },
+  {
+    "file": "ko-KR/iPhone-Duo/02-start.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "presentationRevision": "2026-11-duo",
+    "brandSourceSHA256": "00a515b878db8ad3e155faee491a9ccc2dce63529e354582c20ca6632ae292cf",
+    "width": 2007,
+    "height": 2853,
+    "alpha": false,
+    "sha256": "d9c3da520333b391e4f86b5adc3c71acf980119f0b67350ca1bbcadcf22dcdb2",
+    "title": "심사 사진 준비,\n이제 간편하게",
+    "description": "사진을 고르고, 맞추고, 저장하세요.\n한 장부터 여러 장까지 한곳에서.",
+    "source": "Captures/v1.0.3/ko-KR/Duo-Outer/01-home.png",
+    "sourceSHA256": "f5b08ce814be6375142ad400131a080e120d4a17e4417ad64f657a67fc58601e",
+    "sourceCrop": {
+      "x": 0,
+      "y": 0,
+      "width": 1398,
+      "height": 2034
+    },
+    "statusMask": {
+      "x": 1177,
+      "y": 220,
+      "width": 168,
+      "height": 252
+    }
+  },
+  {
+    "file": "ko-KR/iPhone-Duo/03-size.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "presentationRevision": "2026-11-duo",
+    "brandSourceSHA256": "00a515b878db8ad3e155faee491a9ccc2dce63529e354582c20ca6632ae292cf",
+    "width": 2007,
+    "height": 2853,
+    "alpha": false,
+    "sha256": "2e34dabb32183639bd8f2f995e12fae68b0b9cc8d62878a119e8d0ba9f9ce5c0",
+    "title": "원하는 규격으로\n한 번에 맞춰요",
+    "description": "TCON · 증명사진 · 여권사진 프리셋.\n크기와 저장 용량도 함께 설정해요.",
+    "source": "Captures/v1.0.3/ko-KR/Duo-Outer/07-settings.png",
+    "sourceSHA256": "e216d2d0dda5be92c85cd0c9a7bb57ab1fe947375519ecb1c14eadb20e8cfad9",
+    "sourceCrop": {
+      "x": 0,
+      "y": 0,
+      "width": 1398,
+      "height": 2034
+    },
+    "statusMask": {
+      "x": 1177,
+      "y": 220,
+      "width": 168,
+      "height": 252
+    }
+  },
+  {
+    "file": "ko-KR/iPhone-Duo/04-editor.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "presentationRevision": "2026-11-duo",
+    "brandSourceSHA256": "00a515b878db8ad3e155faee491a9ccc2dce63529e354582c20ca6632ae292cf",
+    "width": 2007,
+    "height": 2853,
+    "alpha": false,
+    "sha256": "6efede3234e3beaf576d42df369667d888535d434489e3c44c57d69f9ad70652",
+    "title": "얼굴 위치부터\n구도까지 섬세하게",
+    "description": "안내선을 보며 여백과 얼굴 크기를 조절해요.\n배경과 밝기도 사진에 맞게 다듬어요.",
+    "source": "Captures/v1.0.3/ko-KR/Duo-Inner/03-editor.png",
+    "sourceSHA256": "e17d519270cbddeb27cf8a51af6fb00db2537382ad494f3315c4b5d3ec769945",
+    "sourceCrop": {
+      "x": 0,
+      "y": 0,
+      "width": 2852,
+      "height": 2006
+    },
+    "statusMask": {
+      "x": 2629,
+      "y": 57,
+      "width": 172,
+      "height": 266
+    }
+  },
+  {
+    "file": "ko-KR/iPhone-Duo/05-folders.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "presentationRevision": "2026-11-duo",
+    "brandSourceSHA256": "00a515b878db8ad3e155faee491a9ccc2dce63529e354582c20ca6632ae292cf",
+    "width": 2007,
+    "height": 2853,
+    "alpha": false,
+    "sha256": "89cb5745cffbfdacbfbe0cd94e4e05da2bb03b73ea1df7f9510501e55b67927b",
+    "title": "심사일·수련반별로\n차곡차곡 정리해요",
+    "description": "폴더를 만들고 작업 사진을 모아보세요.\n다음 작업도 쉽게 이어갈 수 있어요.",
+    "source": "Captures/v1.0.3/ko-KR/Duo-Inner/02-folders.png",
+    "sourceSHA256": "b12b39240fcb315572be1cfbafd9e36b76ea0c4b6e148b2b5d2c87452bd87e17",
+    "sourceCrop": {
+      "x": 0,
+      "y": 0,
+      "width": 2852,
+      "height": 2006
+    },
+    "statusMask": {
+      "x": 2629,
+      "y": 57,
+      "width": 172,
+      "height": 266
+    }
+  },
+  {
+    "file": "ko-KR/iPhone-Duo/06-selection.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "presentationRevision": "2026-11-duo",
+    "brandSourceSHA256": "00a515b878db8ad3e155faee491a9ccc2dce63529e354582c20ca6632ae292cf",
+    "width": 2007,
+    "height": 2853,
+    "alpha": false,
+    "sha256": "d033155873fd41a58188523737600c75a2783eb1bc0c2a7b9a8e0d8af568dea7",
+    "title": "필요한 사진만\n골라서 한 번에",
+    "description": "사진을 길게 눌러 여러 장을 선택하세요.\n선택한 사진만 이동하거나 저장해요.",
+    "source": "Captures/v1.0.3/ko-KR/Duo-Outer/05-selection.png",
+    "sourceSHA256": "693190c38cc97ab7a0a487467f9e7b46673d8eea887a7f504acce9166b987eaa",
+    "sourceCrop": {
+      "x": 0,
+      "y": 0,
+      "width": 1398,
+      "height": 2034
+    },
+    "statusMask": {
+      "x": 1177,
+      "y": 220,
+      "width": 168,
+      "height": 252
+    }
+  },
+  {
+    "file": "ko-KR/iPhone-Duo/07-export.png",
+    "appVersion": "1.0.3",
+    "build": "5",
+    "presentationRevision": "2026-11-duo",
+    "brandSourceSHA256": "00a515b878db8ad3e155faee491a9ccc2dce63529e354582c20ca6632ae292cf",
+    "width": 2007,
+    "height": 2853,
+    "alpha": false,
+    "sha256": "523978781ea23997b224102a3124ebbf7d3f63f8ace6872cd3ce181f7330f465",
+    "title": "사진·파일·ZIP으로\n편하게 저장해요",
+    "description": "용도에 맞는 저장 방식을 고르세요.\n원본 사진은 그대로 보관해요.",
+    "source": "Captures/v1.0.3/ko-KR/Duo-Inner/06-export.png",
+    "sourceSHA256": "c762bb675ff419e7d99f84e8dc14c22aa6eb641215fa76f5bd2f6ae3d69ad90c",
+    "sourceCrop": {
+      "x": 0,
+      "y": 0,
+      "width": 2852,
+      "height": 2006
+    },
+    "statusMask": {
+      "x": 2629,
+      "y": 57,
+      "width": 172,
+      "height": 266
+    }
   }
 ]

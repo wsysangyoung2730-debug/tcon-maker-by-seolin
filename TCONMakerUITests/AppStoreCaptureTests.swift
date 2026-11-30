@@ -13,6 +13,10 @@ final class AppStoreCaptureTests: XCTestCase {
     ]
     app.launch()
     XCTAssertTrue(app.buttons["photo-1"].waitForExistence(timeout: 240))
+    let size = app.windows.firstMatch.frame.size
+    let opensWide = UIDevice.current.userInterfaceIdiom == .phone && min(size.width, size.height) >= 600
+    let captureOrientation: UIDeviceOrientation = opensWide ? .landscapeLeft : .portrait
+    XCUIDevice.shared.orientation = captureOrientation
     idle(app)
     #if targetEnvironment(simulator)
       // Capture the actual original-background workflow. Apple person segmentation
@@ -21,19 +25,26 @@ final class AppStoreCaptureTests: XCTestCase {
       let original = app.buttons["원본"]
       for _ in 0..<6 where !original.isHittable { app.swipeUp() }
       original.tap()
-      app.buttons["applySettings"].tap()
+      // A compact sheet can collapse its navigation controls while scrolling.
+      let apply = app.buttons["applySettings"]
+      for _ in 0..<4 where !apply.isHittable { app.swipeDown() }
+      XCTAssertTrue(apply.waitForExistence(timeout: 5) && apply.isHittable)
+      apply.tap()
       idle(app)
     #endif
     app.buttons["photo-1"].tap()
     XCTAssertTrue(app.images["editorCanvas"].waitForExistence(timeout: 20))
-    if UIDevice.current.userInterfaceIdiom == .pad && app.windows.firstMatch.frame.width >= 820 {
-      verifyWideEditor(app)
-      XCUIDevice.shared.orientation = .landscapeLeft
-      verifyWideEditor(app)
-      capture(app, "09-editor-landscape")
-      XCUIDevice.shared.orientation = .portrait
-      verifyWideEditor(app)
-    }
+    // Verify both window shapes, including a phone whose inner display is wide.
+    verifyAdaptiveEditor(app)
+    app.buttons["tool-밝기"].tap()
+    XCUIDevice.shared.orientation = opensWide ? .portrait : .landscapeLeft
+    verifyAdaptiveEditor(app)
+    XCTAssertTrue(app.staticTexts["1 / 2"].exists)
+    XCTAssertTrue(app.sliders.firstMatch.exists, "Active adjustment survives resizing")
+    capture(app, "09-editor-landscape")
+    XCUIDevice.shared.orientation = captureOrientation
+    app.buttons["tool-구도"].tap()
+    verifyAdaptiveEditor(app)
     capture(app, "03-editor")
     app.buttons["tool-배경"].tap()
     capture(app, "04-background")
@@ -68,12 +79,12 @@ final class AppStoreCaptureTests: XCTestCase {
     capture(app, "02-folders")
     selectHome(app)
     XCTAssertTrue(app.buttons["openSettings"].waitForExistence(timeout: 10))
-    if UIDevice.current.userInterfaceIdiom == .pad && app.windows.firstMatch.frame.width >= 820 {
+    if app.windows.firstMatch.frame.width >= 820 {
       verifyWideHome(app)
-      XCUIDevice.shared.orientation = .landscapeLeft
+      XCUIDevice.shared.orientation = opensWide ? .portrait : .landscapeLeft
       verifyWideHome(app)
-      capture(app, "10-home-landscape")
-      XCUIDevice.shared.orientation = .portrait
+      capture(app, "10-home-rotated")
+      XCUIDevice.shared.orientation = captureOrientation
       verifyWideHome(app)
     }
     capture(app, "01-home")
@@ -86,15 +97,17 @@ final class AppStoreCaptureTests: XCTestCase {
     app.buttons["취소"].tap()
   }
 
-  private func verifyWideEditor(_ app: XCUIApplication) {
+  private func verifyAdaptiveEditor(_ app: XCUIApplication) {
     let canvas = app.images["editorCanvas"]
     let tool = app.buttons["tool-맞춤"]
-    expectation(
-      for: NSPredicate { _, _ in
-        canvas.exists && tool.isHittable && canvas.frame.maxX <= tool.frame.minX
-      }, evaluatedWith: app)
+    XCTAssertTrue(canvas.waitForExistence(timeout: 10))
+    XCTAssertTrue(tool.waitForExistence(timeout: 10))
+    XCTAssertGreaterThan(canvas.frame.width, 100)
+    // Controls must sit beside or below the preview without overlapping it.
+    expectation(for: NSPredicate { _, _ in
+      canvas.frame.maxX <= tool.frame.minX || canvas.frame.maxY <= tool.frame.minY
+    }, evaluatedWith: app)
     waitForExpectations(timeout: 10)
-    XCTAssertGreaterThan(canvas.frame.width, 400)
   }
   private func verifyWideHome(_ app: XCUIApplication) {
     let example = app.buttons["homeExamplePhoto"]
@@ -109,7 +122,10 @@ final class AppStoreCaptureTests: XCTestCase {
     let tab = app.tabBars.buttons["홈"]
     if tab.exists { tab.tap() } else { app.buttons["홈"].firstMatch.tap() }
   }
-  private func back(_ app: XCUIApplication) { app.navigationBars.buttons.element(boundBy: 0).tap() }
+  private func back(_ app: XCUIApplication) {
+    let back = app.buttons["BackButton"].firstMatch
+    if back.isHittable { back.tap() } else { app.navigationBars.buttons.element(boundBy: 0).tap() }
+  }
   private func idle(_ app: XCUIApplication) {
     expectation(
       for: NSPredicate(format: "exists == false"),
@@ -119,7 +135,19 @@ final class AppStoreCaptureTests: XCTestCase {
   private func capture(_ app: XCUIApplication, _ name: String) {
     idle(app)
     _ = XCTWaiter.wait(for: [], timeout: 0.6)
-    let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    // With two integrated displays the main screen may be the inactive outer panel.
+    let window = app.windows.firstMatch.frame
+    let ratio = window.width / window.height
+    let screens = XCUIScreen.screens
+    let screenshot = screens.lazy.map { $0.screenshot() }.first { shot in
+      let size = shot.image.size
+      return abs(size.width / size.height - ratio) < 0.01
+    }
+    guard let screenshot else {
+      XCTFail("No display matches the active app window: " + String(describing: window))
+      return
+    }
+    let shot = XCTAttachment(screenshot: screenshot)
     shot.name = "store-" + name
     shot.lifetime = .keepAlways
     add(shot)

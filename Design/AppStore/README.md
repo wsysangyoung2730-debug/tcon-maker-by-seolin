@@ -57,3 +57,15 @@ TCON_RENDER_BROWSER='/Applications/Google Chrome.app/Contents/MacOS/Google Chrom
 2페이지는 예시 사진 아래에 규격·사진 선택·촬영을 배치한 실제 iPad 홈으로 교체했다. 3페이지도 같은 빌드의 설정 화면으로 다시 촬영했다. 그 외 19장의 최종 PNG는 이전과 동일하다. App Store Connect 반영은 별도 후속 작업이다.
 
 관련 페이지만 재생성하려면 기존 렌더 명령에 `--refresh-ipad-home`을 추가한다.
+
+### iPhone Duo (1.0.3, 빌드 5)
+
+`ko-KR/iPhone-Duo/`에 한국어 제출용 PNG 7장(2007 × 2853)이 있다. 표지, 홈, 규격, 편집, 폴더, 선택, 저장 순서다. 접힌 화면의 홈·규격·선택과 펼친 화면의 편집·폴더·저장은 iOS 27.1 Duo 시뮬레이터에서 촬영했다. 원본은 `Captures/v1.0.3/`에 보관한다. 펼친 화면의 XCTest PNG는 회전 정보가 포함된 2006 × 2852이며, 목업에서 이 정보를 적용한다.
+
+`AppStoreCaptureTests`를 시뮬레이터의 Closed와 Open 상태에서 각각 실행한다. 통과한 결과의 첨부 파일을 `xcresulttool export attachments`로 내보낸 후 아래처럼 가져온다. 렌더링에는 위의 Node 환경을 사용한다.
+
+```sh
+python3 Scripts/import_appstore_captures.py "$OUTER_ATTACHMENTS" --device Duo-Outer --screens 01-home 07-settings 05-selection
+python3 Scripts/import_appstore_captures.py "$INNER_ATTACHMENTS" --device Duo-Inner --screens 03-editor 02-folders 06-export
+node Scripts/render_appstore.mjs --duo-only
+```

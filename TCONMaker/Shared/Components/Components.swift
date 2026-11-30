@@ -144,9 +144,9 @@ struct StatusPill: View {
 /// Use the current window rather than device identity, so Stage Manager and Split View adapt too.
 enum WorkspaceLayout {
   static func usesColumns(
-    width: CGFloat, sizeClass: UserInterfaceSizeClass?, typeSize: DynamicTypeSize
+    width: CGFloat, typeSize: DynamicTypeSize
   ) -> Bool {
-    sizeClass == .regular && width >= 820 && !typeSize.isAccessibilitySize
+    width >= 720 && !typeSize.isAccessibilitySize
   }
   static let maximumWidth: CGFloat = 1320
 }
